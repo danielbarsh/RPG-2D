@@ -7,7 +7,7 @@ public class Player : MonoBehaviour
     private PlayerInputSet inputSet;
 
 
-    public PlayerIdle_state idleState { get; private set; } 
+    public PlayerIdle_state idleState { get; private set; }  
     public Player_moveState moveState { get; private set; }
 
     public Vector2 movementInput { get; private set; }
