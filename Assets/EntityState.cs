@@ -3,32 +3,36 @@ using UnityEngine;
 public abstract class EntityState 
 {
     protected StateMechine stateMachine;
-    protected string stateName;
+    protected string stateBoolName;
     protected Player player;
+    protected Rigidbody2D rb;
+    protected PlayerInputSet playerInputSet;
 
-    public EntityState(StateMechine stateMachine, string stateName, Player player)
+    private Animator anim;
+
+    public EntityState(StateMechine stateMachine, string stateBoolName, Player player)
     {
         this.stateMachine = stateMachine;
-        this.stateName = stateName;
+        this.stateBoolName = stateBoolName;
         this.player = player;
+        this.anim = player.anim;
+        this.rb = player.rb;
+        this.playerInputSet = player.inputSet;
     }
 
     public virtual void enter() { 
-        //every time state will be changed enter will be called
-        Debug.Log("Entering state: " + stateName);
+        anim.SetBool(stateBoolName, true);
     }
 
     public virtual void update()
     {
-        //the logic of the states
-        Debug.Log("Updating state: " + stateName);
+        anim.SetFloat("yVelocity", rb.linearVelocityY);
     }
 
     public virtual void exit()
     {
 
-        //every time state will be changed exit will be called
-        Debug.Log("Exiting state: " + stateName);
+        anim.SetBool(stateBoolName, false);
 
     }
 }

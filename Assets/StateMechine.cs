@@ -11,6 +11,7 @@ public class StateMechine
         currentState.enter();
     }
 
+    
     public void changeState(EntityState newState)
     {
         currentState.exit();

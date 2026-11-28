@@ -4,23 +4,53 @@ public class Player : MonoBehaviour
 {
 
     private StateMechine stateMechine;
-    private PlayerInputSet inputSet;
+    public PlayerInputSet inputSet { get; private set; }
 
+    public Animator anim { get; private set; }
 
     public PlayerIdle_state idleState { get; private set; }  
     public Player_moveState moveState { get; private set; }
+    public Player_jumpState jumpState { get; private set; }
+    public Player_fallState fallState { get; private set; }
+
+
+    public Rigidbody2D rb { get; private set; }
 
     public Vector2 movementInput { get; private set; }
 
 
+
+    [Header("Movement")]
+    public float moveSpeed = 5f;
+    public float JumpForce = 10f;
+
+    [Range(0,1)]
+    public float inMoveAirMultiplier = .7f;
+    private bool isFaceRight = true;
+    private int faceingDirection = 1;
+
+    [Header("Ground Check")]
+    [SerializeField] private float groundCheckRadius;
+    [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private float wallCheckDistance;
+    public bool isGrounded { get; private set; }
+    public bool isFacingWall { get; private set; }
+
     public void Awake()
     {
+        anim = GetComponentInChildren<Animator>();
+        rb = GetComponent<Rigidbody2D>();
+
         stateMechine = new StateMechine();
+        inputSet = new PlayerInputSet();
+
 
         idleState = new PlayerIdle_state(stateMechine, "Idle" , this);
         moveState = new Player_moveState(stateMechine, "Move", this);
+        jumpState = new Player_jumpState(stateMechine, "jumpFall", this);
+        fallState = new Player_fallState(stateMechine, "jumpFall", this);
 
-        inputSet = new PlayerInputSet();
+        groundLayer = LayerMask.GetMask("Ground");
     }
 
     public void Start()
@@ -31,6 +61,7 @@ public class Player : MonoBehaviour
     public void Update()
     {
         stateMechine.UpdateActiveState();
+        handleCollisionDetection();
 
     }
 
@@ -47,6 +78,41 @@ public class Player : MonoBehaviour
         inputSet.Disable();
     }
 
+    private void handleFlip()
+    {
+        if (movementInput.x > 0 && !isFaceRight)
+        {
+            flip();
+        }
+        else if (movementInput.x < 0 && isFaceRight)
+        {
+            flip();
+        }
+    }
+
+    private void flip()
+    {
+        transform.Rotate(0f, 180f, 0f);
+        isFaceRight = !isFaceRight;
+        faceingDirection *= -1;
+    }
 
 
+    public void setVelocity(float xVelocity, float yVelocity)
+    {
+        rb.linearVelocity = new Vector2(xVelocity, yVelocity);
+        handleFlip();
+    }
+
+    private void handleCollisionDetection()
+    {
+        isGrounded = Physics2D.Raycast(transform.position, Vector2.down, groundCheckRadius, groundLayer);
+        isFacingWall = Physics2D.Raycast(transform.position, Vector2.right * faceingDirection , wallCheckDistance, groundLayer);
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.DrawLine(transform.position , new Vector3(transform.position.x, transform.position.y - groundCheckRadius));
+        Gizmos.DrawLine(transform.position, transform.position + new Vector3(faceingDirection * wallCheckDistance , 0));
+    }
 }

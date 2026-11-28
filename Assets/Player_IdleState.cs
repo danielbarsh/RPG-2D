@@ -2,7 +2,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem.LowLevel;
 
-public class PlayerIdle_state : EntityState
+public class PlayerIdle_state : Player_groundState
 {
     public PlayerIdle_state(StateMechine stateMachine, string stateName, Player player) : base(stateMachine, stateName, player)
     {
@@ -17,5 +17,7 @@ public class PlayerIdle_state : EntityState
             stateMachine.changeState(player.moveState);
         }
     }
+
+    
 }
  
