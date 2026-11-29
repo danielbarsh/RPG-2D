@@ -8,15 +8,15 @@ public class StateMechine
     public void Initialize(EntityState startingState)
     {
         currentState = startingState;
-        currentState.enter();
+        currentState.Enter();
     }
 
     
     public void changeState(EntityState newState)
     {
-        currentState.exit();
+        currentState.Exit();
         currentState = newState;
-        currentState.enter();
+        currentState.Enter();
     }
 
     public void UpdateActiveState()

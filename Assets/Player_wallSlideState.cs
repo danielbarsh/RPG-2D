@@ -1,16 +1,51 @@
 using UnityEngine;
 
-public class Player_wallSlideState : MonoBehaviour
+public class Player_wallSlideState : EntityState
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public Player_wallSlideState(StateMechine stateMachine, string stateBoolName, Player player) : base(stateMachine, stateBoolName, player)
+    {
+    }
+
     void Start()
     {
         
     }
 
-    // Update is called once per frame
-    void Update()
+    public override void update()
     {
-        
+        base.update();
+
+        if (player.inputSet.Player.Jump.WasPressedThisFrame())
+        {
+            stateMachine.changeState(player.wallJumpState);
+        }
+
+        if (player.isFacingWall == false)
+        {
+            stateMachine.changeState(player.fallState);
+        }
+
+        if(player.isGrounded)
+        {
+            stateMachine.changeState(player.idleState);
+            player.flip();
+        }
+
+        handleWallSlide();
+
+    }   
+    
+    private void handleWallSlide()
+    {
+        if (player.movementInput.y < 0)
+        {
+            player.setVelocity(rb.linearVelocityX,rb.linearVelocityY);
+        }
+        else
+        {
+            player.setVelocity(rb.linearVelocityX, rb.linearVelocityY * player.wallSlideSlowMultiplier);
+        }
     }
+
+
 }

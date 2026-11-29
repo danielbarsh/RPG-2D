@@ -1,3 +1,4 @@
+using System.Threading;
 using UnityEngine;
 
 public class Player : MonoBehaviour
@@ -12,6 +13,13 @@ public class Player : MonoBehaviour
     public Player_moveState moveState { get; private set; }
     public Player_jumpState jumpState { get; private set; }
     public Player_fallState fallState { get; private set; }
+    public Player_wallJumpState wallJumpState { get; private set; }
+    public Player_basicAttackState basicAttackState { get; private set; }
+
+
+    public Player_dashState dashState { get; private set; }
+
+    public Player_wallSlideState wallSlideState { get; private set; }
 
 
     public Rigidbody2D rb { get; private set; }
@@ -23,11 +31,27 @@ public class Player : MonoBehaviour
     [Header("Movement")]
     public float moveSpeed = 5f;
     public float JumpForce = 10f;
+    public Vector2 wallJumpForce;
+
+    [Header("Attack details")]
+    public Vector2 AttackVelocity;
+    public float AttackVelocityDuaration = .1f;
+    
 
     [Range(0,1)]
     public float inMoveAirMultiplier = .7f;
+
+    [Range (0,1)]
+    public float wallSlideSlowMultiplier = .7f;
+
+    [Space]
+    public float dashDuaration = .25f;
+    public float dashCooldown = .25f;
+    public float dashCooldownTimer=0;
+    public float dashSpeed = 20;
+
     private bool isFaceRight = true;
-    private int faceingDirection = 1;
+    public int faceingDirection { get; private set; } = 1;
 
     [Header("Ground Check")]
     [SerializeField] private float groundCheckRadius;
@@ -49,6 +73,10 @@ public class Player : MonoBehaviour
         moveState = new Player_moveState(stateMechine, "Move", this);
         jumpState = new Player_jumpState(stateMechine, "jumpFall", this);
         fallState = new Player_fallState(stateMechine, "jumpFall", this);
+        wallSlideState = new Player_wallSlideState(stateMechine, "wallSlide", this);
+        wallJumpState = new Player_wallJumpState(stateMechine, "jumpFall", this);
+        dashState = new Player_dashState(stateMechine, "dash", this);
+        basicAttackState = new Player_basicAttackState(stateMechine, "basicAttack", this);
 
         groundLayer = LayerMask.GetMask("Ground");
     }
@@ -62,7 +90,14 @@ public class Player : MonoBehaviour
     {
         stateMechine.UpdateActiveState();
         handleCollisionDetection();
+        handleDashCooldown();
 
+
+    }
+
+    private void handleDashCooldown()
+    {
+        dashCooldownTimer-=Time.deltaTime;
     }
 
     private void OnEnable()
@@ -78,7 +113,7 @@ public class Player : MonoBehaviour
         inputSet.Disable();
     }
 
-    private void handleFlip()
+    public void handleFlip()
     {
         if (movementInput.x > 0 && !isFaceRight)
         {
@@ -90,11 +125,16 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void flip()
+    public void flip()
     {
         transform.Rotate(0f, 180f, 0f);
         isFaceRight = !isFaceRight;
         faceingDirection *= -1;
+    }
+
+    public void callAnimationTrigger()
+    {
+        stateMechine.currentState.callAnimationTrigger();
     }
 
 

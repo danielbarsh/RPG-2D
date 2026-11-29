@@ -6,9 +6,9 @@ public class Player_jumpState : Player_airState
     {
     }
 
-    public override void enter()
+    public override void Enter()
     {
-        base.enter();
+        base.Enter();
 
         player.setVelocity(rb.linearVelocityX, player.JumpForce);
         

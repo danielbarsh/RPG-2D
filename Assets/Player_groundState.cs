@@ -13,7 +13,10 @@ public class Player_groundState : EntityState
     {
         base.update();
 
-        if (rb.linearVelocityY < 0)
+        if (stateMachine.currentState != this)
+            return;
+
+        if (rb.linearVelocityY < 0 && player.isGrounded == false)
         {
             stateMachine.changeState(player.fallState);
         }
@@ -26,6 +29,11 @@ public class Player_groundState : EntityState
         if(player.inputSet.Player.Jump.WasPressedThisFrame())
         {
             stateMachine.changeState(player.jumpState);
+        }
+
+        if (playerInputSet.Player.attack.WasPressedThisFrame())
+        {
+            stateMachine.changeState(player.basicAttackState);
         }
     }
 }

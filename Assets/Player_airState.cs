@@ -14,6 +14,11 @@ public class Player_airState : EntityState
         {
             player.setVelocity(player.movementInput.x * (player.moveSpeed * player.inMoveAirMultiplier), rb.linearVelocity.y);
         }
+
+        if (player.isFacingWall)
+        {
+            stateMachine.changeState(player.wallSlideState);
+        }
     }
 
 }

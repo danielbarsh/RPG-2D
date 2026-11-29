@@ -6,9 +6,9 @@ public class Player_fallState : Player_airState
     {
     }
 
-    public override void enter()
+    public override void Enter()
     {
-        base.enter();
+        base.Enter();
     }
 
     public override void update()

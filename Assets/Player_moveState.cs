@@ -10,7 +10,6 @@ public class Player_moveState : Player_groundState
     {
         base.update();
 
-        
 
         player.setVelocity(player.movementInput.x * player.moveSpeed, rb.linearVelocityY);
 
