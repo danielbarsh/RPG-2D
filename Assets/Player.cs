@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 
@@ -34,8 +35,9 @@ public class Player : MonoBehaviour
     public Vector2 wallJumpForce;
 
     [Header("Attack details")]
-    public Vector2 AttackVelocity;
+    public List<Vector2> AttackVelocity;
     public float AttackVelocityDuaration = .1f;
+    public float ComboResetTime = 1;
     
 
     [Range(0,1)]

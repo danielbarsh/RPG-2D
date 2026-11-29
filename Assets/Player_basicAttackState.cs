@@ -5,6 +5,10 @@ public class Player_basicAttackState : EntityState
 
     private float attackVelocityTimer;
 
+    public float lastTimeAttacked;
+
+    private Vector2 attackVelocity;
+
     private const int FIRST_COMBO_INDEX = 1; // initilazing the first combo seq
     private int comboIndex = 1;
     private int comboLimit = 3;
@@ -15,8 +19,8 @@ public class Player_basicAttackState : EntityState
     public override void Enter()
     {
         base.Enter();
-        resetComboIndexIfNeeded();
 
+        resetComboIndexIfNeeded();
         applyAttackVelocity();
         player.anim.SetInteger("basicAttackIndex", comboIndex);
 
@@ -38,6 +42,8 @@ public class Player_basicAttackState : EntityState
     {
         base.Exit();
         comboIndex++;
+
+        lastTimeAttacked = Time.time;
     }
     private void handleAttackVelocity()
     {
@@ -49,13 +55,16 @@ public class Player_basicAttackState : EntityState
 
     private void applyAttackVelocity()
     {
+        attackVelocity = player.AttackVelocity[comboIndex - 1];
         attackVelocityTimer = player.AttackVelocityDuaration;
-        player.setVelocity(player.AttackVelocity.x * player.faceingDirection, player.AttackVelocity.y);
+        player.setVelocity(attackVelocity.x * player.faceingDirection, attackVelocity.y);
     }
 
     private void resetComboIndexIfNeeded()
     {
-        if (comboIndex > comboLimit)
+
+        
+        if (comboIndex > comboLimit || Time.time > lastTimeAttacked + player.ComboResetTime)
             comboIndex = FIRST_COMBO_INDEX;
     }
 }
