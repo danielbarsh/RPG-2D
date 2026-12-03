@@ -9,12 +9,18 @@ public class Player_fallState : Player_airState
     public override void Enter()
     {
         base.Enter();
+
+      
     }
 
     public override void update()
     {
         base.update();
 
+        if (player.primaryWallDetection || player.secondaryWallDetection)
+        {
+            player.setVelocity(0, rb.linearVelocityY);
+        }
 
         if (player.isGrounded)
         {

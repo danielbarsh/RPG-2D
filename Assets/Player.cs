@@ -63,6 +63,11 @@ public class Player : MonoBehaviour
     [SerializeField] private float groundCheckRadius;
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private float wallCheckDistance;
+    [SerializeField] private Transform primaryWallCheck;
+    [SerializeField] private Transform secondaryWallCheck;
+
+    public bool primaryWallDetection {  get; private set; }
+    public bool secondaryWallDetection { get; private set; }
     public bool isGrounded { get; private set; }
     public bool isFacingWall { get; private set; }
 
@@ -167,12 +172,16 @@ public class Player : MonoBehaviour
     private void handleCollisionDetection()
     {
         isGrounded = Physics2D.Raycast(transform.position, Vector2.down, groundCheckRadius, groundLayer);
-        isFacingWall = Physics2D.Raycast(transform.position, Vector2.right * faceingDirection , wallCheckDistance, groundLayer);
+        primaryWallDetection = Physics2D.Raycast(primaryWallCheck.position, Vector2.right * faceingDirection, wallCheckDistance, groundLayer);
+        secondaryWallDetection  = Physics2D.Raycast(secondaryWallCheck.position,Vector2.right *  faceingDirection , wallCheckDistance,groundLayer);   
+        isFacingWall = primaryWallDetection && secondaryWallDetection;
     }
 
     private void OnDrawGizmos()
     {
         Gizmos.DrawLine(transform.position , new Vector3(transform.position.x, transform.position.y - groundCheckRadius));
-        Gizmos.DrawLine(transform.position, transform.position + new Vector3(faceingDirection * wallCheckDistance , 0));
+        Gizmos.DrawLine(primaryWallCheck.position, primaryWallCheck.position + new Vector3(faceingDirection * wallCheckDistance , 0));
+        Gizmos.DrawLine(secondaryWallCheck.position, secondaryWallCheck.position + new Vector3(faceingDirection * wallCheckDistance, 0));
+
     }
 }

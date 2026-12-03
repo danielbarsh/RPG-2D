@@ -22,7 +22,7 @@ public class Player_wallSlideState : EntityState
 
         if (playerInputSet.Player.attack.WasPressedThisFrame())
         {
-            player.setVelocity(player.wallJumpForce.x * -player.faceingDirection, player.wallJumpForce.y);
+            player.setVelocity(player.jumpAttackVelocity.x * -player.faceingDirection, player.jumpAttackVelocity.y);
             player.flip();
             stateMachine.changeState(player.jumpAttackState);
         }
