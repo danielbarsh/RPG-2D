@@ -19,7 +19,7 @@ public class Player_jumpState : Player_airState
         base.update();
 
 
-        if (rb.linearVelocityY < 0)
+        if (rb.linearVelocityY < 0 && stateMachine.currentState != player.jumpAttackState)
         {
             stateMachine.changeState(player.fallState);
         }

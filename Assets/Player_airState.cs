@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Player_airState : EntityState
@@ -18,6 +19,11 @@ public class Player_airState : EntityState
         if (player.isFacingWall)
         {
             stateMachine.changeState(player.wallSlideState);
+        }
+
+        if (playerInputSet.Player.attack.WasPressedThisFrame())
+        {
+            stateMachine.changeState(player.jumpAttackState);
         }
     }
 
