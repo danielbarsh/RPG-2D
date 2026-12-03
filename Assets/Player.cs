@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
@@ -38,6 +39,7 @@ public class Player : MonoBehaviour
     public List<Vector2> AttackVelocity;
     public float AttackVelocityDuaration = .1f;
     public float ComboResetTime = 1;
+    private Coroutine queuedAttackCo;
     
 
     [Range(0,1)]
@@ -97,11 +99,24 @@ public class Player : MonoBehaviour
 
     }
 
+    public void EnterAttackStateWithDelay()
+    {
+        if (queuedAttackCo != null)
+            StopCoroutine(queuedAttackCo);
+        
+            queuedAttackCo = StartCoroutine(enterAttackStateWithDelayedCo());
+    }
+
     private void handleDashCooldown()
     {
         dashCooldownTimer-=Time.deltaTime;
     }
 
+    private IEnumerator enterAttackStateWithDelayedCo()
+    {
+        yield return new WaitForEndOfFrame();
+        stateMechine.changeState(basicAttackState);
+    }
     private void OnEnable()
     {
         inputSet.Enable();

@@ -9,7 +9,7 @@ public abstract class EntityState
     protected PlayerInputSet playerInputSet;
     protected float stateTimer;
     protected bool triggerCalled;
-    private Animator anim;
+    protected Animator anim;
 
     public EntityState(StateMechine stateMachine, string stateBoolName, Player player)
     {

@@ -1,12 +1,173 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\sbhtk\\RPG-game\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CD8846-351C-1D82-D892-010764A2E23C}|Assembly-CSharp.csproj|c:\\users\\sbhtk\\rpg-game\\assets\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0CD8846-351C-1D82-D892-010764A2E23C}|Assembly-CSharp.csproj|solutionrelative:assets\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CD8846-351C-1D82-D892-010764A2E23C}|Assembly-CSharp.csproj|c:\\users\\sbhtk\\rpg-game\\assets\\statemechine.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0CD8846-351C-1D82-D892-010764A2E23C}|Assembly-CSharp.csproj|solutionrelative:assets\\statemechine.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CD8846-351C-1D82-D892-010764A2E23C}|Assembly-CSharp.csproj|C:\\Users\\sbhtk\\RPG-game\\assets\\entitystate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0CD8846-351C-1D82-D892-010764A2E23C}|Assembly-CSharp.csproj|solutionrelative:assets\\entitystate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CD8846-351C-1D82-D892-010764A2E23C}|Assembly-CSharp.csproj|c:\\users\\sbhtk\\rpg-game\\assets\\player_fallstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0CD8846-351C-1D82-D892-010764A2E23C}|Assembly-CSharp.csproj|solutionrelative:assets\\player_fallstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CD8846-351C-1D82-D892-010764A2E23C}|Assembly-CSharp.csproj|C:\\Users\\sbhtk\\RPG-game\\assets\\player_dashstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0CD8846-351C-1D82-D892-010764A2E23C}|Assembly-CSharp.csproj|solutionrelative:assets\\player_dashstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CD8846-351C-1D82-D892-010764A2E23C}|Assembly-CSharp.csproj|C:\\Users\\sbhtk\\RPG-game\\assets\\player_basicattackstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0CD8846-351C-1D82-D892-010764A2E23C}|Assembly-CSharp.csproj|solutionrelative:assets\\player_basicattackstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CD8846-351C-1D82-D892-010764A2E23C}|Assembly-CSharp.csproj|C:\\Users\\sbhtk\\RPG-game\\assets\\player_animationstrigger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0CD8846-351C-1D82-D892-010764A2E23C}|Assembly-CSharp.csproj|solutionrelative:assets\\player_animationstrigger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CD8846-351C-1D82-D892-010764A2E23C}|Assembly-CSharp.csproj|c:\\users\\sbhtk\\rpg-game\\assets\\player_airstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0CD8846-351C-1D82-D892-010764A2E23C}|Assembly-CSharp.csproj|solutionrelative:assets\\player_airstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E0CD8846-351C-1D82-D892-010764A2E23C}|Assembly-CSharp.csproj|C:\\Users\\sbhtk\\RPG-game\\assets\\player_groundstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0CD8846-351C-1D82-D892-010764A2E23C}|Assembly-CSharp.csproj|solutionrelative:assets\\player_groundstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "StateMechine.cs",
+              "DocumentMoniker": "C:\\Users\\sbhtk\\RPG-game\\Assets\\StateMechine.cs",
+              "RelativeDocumentMoniker": "Assets\\StateMechine.cs",
+              "ToolTip": "C:\\Users\\sbhtk\\RPG-game\\Assets\\StateMechine.cs",
+              "RelativeToolTip": "Assets\\StateMechine.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAQwA8AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T19:20:34.779Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Player_fallState.cs",
+              "DocumentMoniker": "C:\\Users\\sbhtk\\RPG-game\\Assets\\Player_fallState.cs",
+              "RelativeDocumentMoniker": "Assets\\Player_fallState.cs",
+              "ToolTip": "C:\\Users\\sbhtk\\RPG-game\\Assets\\Player_fallState.cs",
+              "RelativeToolTip": "Assets\\Player_fallState.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T19:15:13.654Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Player_basicAttackState.cs",
+              "DocumentMoniker": "C:\\Users\\sbhtk\\RPG-game\\Assets\\Player_basicAttackState.cs",
+              "RelativeDocumentMoniker": "Assets\\Player_basicAttackState.cs",
+              "ToolTip": "C:\\Users\\sbhtk\\RPG-game\\Assets\\Player_basicAttackState.cs",
+              "RelativeToolTip": "Assets\\Player_basicAttackState.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAgwCwAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T16:52:45.693Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "EntityState.cs",
+              "DocumentMoniker": "C:\\Users\\sbhtk\\RPG-game\\Assets\\EntityState.cs",
+              "RelativeDocumentMoniker": "Assets\\EntityState.cs",
+              "ToolTip": "C:\\Users\\sbhtk\\RPG-game\\Assets\\EntityState.cs",
+              "RelativeToolTip": "Assets\\EntityState.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T16:51:18.965Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Player.cs",
+              "DocumentMoniker": "C:\\Users\\sbhtk\\RPG-game\\Assets\\Player.cs",
+              "RelativeDocumentMoniker": "Assets\\Player.cs",
+              "ToolTip": "C:\\Users\\sbhtk\\RPG-game\\Assets\\Player.cs",
+              "RelativeToolTip": "Assets\\Player.cs",
+              "ViewState": "AgIAADkAAAAAAAAAAAAxwF4AAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T16:54:26.351Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Player_animationsTrigger.cs",
+              "DocumentMoniker": "C:\\Users\\sbhtk\\RPG-game\\Assets\\Player_animationsTrigger.cs",
+              "RelativeDocumentMoniker": "Assets\\Player_animationsTrigger.cs",
+              "ToolTip": "C:\\Users\\sbhtk\\RPG-game\\Assets\\Player_animationsTrigger.cs",
+              "RelativeToolTip": "Assets\\Player_animationsTrigger.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T16:45:35.521Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Player_airState.cs",
+              "DocumentMoniker": "C:\\Users\\sbhtk\\RPG-game\\Assets\\Player_airState.cs",
+              "RelativeDocumentMoniker": "Assets\\Player_airState.cs",
+              "ToolTip": "C:\\Users\\sbhtk\\RPG-game\\Assets\\Player_airState.cs",
+              "RelativeToolTip": "Assets\\Player_airState.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAYwA4AAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T19:13:42.126Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Player_dashState.cs",
+              "DocumentMoniker": "C:\\Users\\sbhtk\\RPG-game\\Assets\\Player_dashState.cs",
+              "RelativeDocumentMoniker": "Assets\\Player_dashState.cs",
+              "ToolTip": "C:\\Users\\sbhtk\\RPG-game\\Assets\\Player_dashState.cs",
+              "RelativeToolTip": "Assets\\Player_dashState.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T16:55:56.758Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Player_groundState.cs",
+              "DocumentMoniker": "C:\\Users\\sbhtk\\RPG-game\\Assets\\Player_groundState.cs",
+              "RelativeDocumentMoniker": "Assets\\Player_groundState.cs",
+              "ToolTip": "C:\\Users\\sbhtk\\RPG-game\\Assets\\Player_groundState.cs",
+              "RelativeToolTip": "Assets\\Player_groundState.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAQwCMAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T16:57:25.078Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }
