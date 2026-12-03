@@ -10,12 +10,22 @@ public class PlayerIdle_state : Player_groundState
 
     public override void update()
     {
+
+        // if the player is nearby wall and trying to move
+        if (player.movementInput.x == player.faceingDirection && player.isFacingWall)
+            return;
+
+
         base.update();
 
-        if (player.movementInput.x != 0)
+     
+
+        if (player.movementInput.x != 0 )
         {
             stateMachine.changeState(player.moveState);
         }
+
+  
     }
 
     

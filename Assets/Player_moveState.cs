@@ -13,7 +13,7 @@ public class Player_moveState : Player_groundState
 
         player.setVelocity(player.movementInput.x * player.moveSpeed, rb.linearVelocityY);
 
-        if (player.movementInput.x == 0)
+        if (player.movementInput.x == 0 || player.isFacingWall)
         {
             stateMachine.changeState(player.idleState);
         }
