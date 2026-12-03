@@ -15,7 +15,8 @@ public class Player_dashState : EntityState
         originalGravity = rb.gravityScale;
         stateTimer = player.dashDuaration;
         rb.gravityScale = 0;
-        dashDir = player.faceingDirection;
+        dashDir = player.movementInput.x != 0 ? ((int)player.movementInput.x) : player.faceingDirection;
+
     }
 
     public override void update()
