@@ -21,7 +21,13 @@ public class Player_wallJumpState : EntityState
     {
         base.update();
 
-        if(rb.linearVelocityY < 0)
+        if (playerInputSet.Player.attack.WasPressedThisFrame())
+        {
+            stateMachine.changeState(player.jumpAttackState);
+            return;
+        }
+
+        if (rb.linearVelocityY < 0)
         {
             stateMachine.changeState(player.fallState);
         }

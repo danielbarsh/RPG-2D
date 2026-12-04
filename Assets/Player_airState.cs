@@ -9,7 +9,14 @@ public class Player_airState : EntityState
 
     public override void update()
     {
+
         base.update();
+
+        if (playerInputSet.Player.attack.WasPressedThisFrame())
+        {
+            stateMachine.changeState(player.jumpAttackState);
+ 
+        }
 
         if (player.movementInput.x != 0)
         {
@@ -21,10 +28,7 @@ public class Player_airState : EntityState
             stateMachine.changeState(player.wallSlideState);
         }
 
-        if (playerInputSet.Player.attack.WasPressedThisFrame())
-        {
-            stateMachine.changeState(player.jumpAttackState);
-        }
+
     }
 
 }

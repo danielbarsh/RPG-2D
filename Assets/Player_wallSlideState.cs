@@ -6,10 +6,6 @@ public class Player_wallSlideState : EntityState
     {
     }
 
-    void Start()
-    {
-        
-    }
 
     public override void update()
     {
